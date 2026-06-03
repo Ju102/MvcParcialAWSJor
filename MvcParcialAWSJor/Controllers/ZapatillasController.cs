@@ -37,7 +37,6 @@ namespace MvcParcialAWSJor.Controllers
                 return BadRequest("La imagen es requerida");
             }
 
-            string imageUrl;
             using (var stream = imagen.OpenReadStream())
             {
                 await helperS3.UploadImageAsync(stream, imagen.FileName);
