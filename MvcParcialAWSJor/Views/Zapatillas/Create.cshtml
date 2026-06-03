@@ -1,0 +1,17 @@
+﻿<div class="container mt-2">
+    <h2>Crear</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" required />
+
+        <label>Descripcion</label>
+        <input type="text" name="descripcion" class="form-control" required />
+
+        <label>Imagen</label>
+        <input type="file" name="imagen" class="form-control" required />
+
+        <button type="submit" class="btn btn-primary mt-2">Crear</button>
+    </form>
+
+    <a asp-action="Index" asp-controller="Zapatillas" class="btn btn-secondary mt-2">Volver a la Lista</a>
+</div>

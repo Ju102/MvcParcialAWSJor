@@ -1,0 +1,40 @@
+﻿@model List<Zapatilla>
+@{
+    string bucket = "https://s3-examen-jor.s3.us-east-2.amazonaws.com";
+}
+<div class="container mt-2">
+    <h2>Lista de Zapatillas</h2>
+
+    <a asp-action="Create" asp-controller="Zapatillas">Crear Nueva Zapatilla</a>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Imagen</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var zapatilla in Model)
+                {
+                    <tr>
+                        <td>@zapatilla.Id</td>
+                        <td>@zapatilla.Nombre</td>
+                        <td>@zapatilla.Descripcion</td>
+                        <td>
+                            <img src="@bucket/@zapatilla.Imagen" style="width: 100px" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No hay zapatillas disponibles.</p>
+    }
+</div>
